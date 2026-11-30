@@ -46,8 +46,10 @@ final class InscricaoService
         $localProvaId = !empty($dados['local_prova_id']) ? (int) $dados['local_prova_id'] : null;
         $pcd = !empty($dados['pcd']) ? 1 : 0;
         $tipoDeficiencia = trim((string) ($dados['tipo_deficiencia'] ?? ''));
-        $bancoCodigo = in_array(($dados['banco_codigo'] ?? '001'), ['001', '104'], true) ? (string) $dados['banco_codigo'] : '001';
-        $statusPagamento = in_array(($dados['status_pagamento'] ?? 'pago'), ['pago', 'pendente'], true) ? (string) $dados['status_pagamento'] : 'pago';
+        $bancoInput = (string) ($dados['banco_codigo'] ?? '001');
+        $statusPagInput = (string) ($dados['status_pagamento'] ?? 'pago');
+        $bancoCodigo = in_array($bancoInput, ['001', '104'], true) ? $bancoInput : '001';
+        $statusPagamento = in_array($statusPagInput, ['pago', 'pendente'], true) ? $statusPagInput : 'pago';
 
         if ($nome === '' || strlen($nome) < 3) {
             throw new InvalidArgumentException('Informe o nome completo do candidato (RF04).');
