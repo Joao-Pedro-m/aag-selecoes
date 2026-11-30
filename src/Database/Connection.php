@@ -12,6 +12,10 @@ final class Connection
 
     public static function dbPath(): string
     {
+        $envPath = getenv('SQLITE_DB_PATH');
+        if (is_string($envPath) && trim($envPath) !== '') {
+            return $envPath;
+        }
         return dirname(__DIR__, 2) . '/storage/database.sqlite';
     }
 
@@ -36,7 +40,12 @@ final class Connection
         ]);
 
         $pdo->exec('PRAGMA foreign_keys = ON;');
-        $pdo->exec('PRAGMA journal_mode = WAL;');
+        $pdo->exec('PRAGMA busy_timeout = 5000;');
+        try {
+            $pdo->exec('PRAGMA journal_mode = WAL;');
+        } catch (\Throwable) {
+            $pdo->exec('PRAGMA journal_mode = DELETE;');
+        }
 
         self::$pdo = $pdo;
 

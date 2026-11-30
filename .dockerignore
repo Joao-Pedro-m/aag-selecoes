@@ -1,0 +1,9 @@
+.git
+.gitignore
+storage/*.sqlite
+storage/*.sqlite-wal
+storage/*.sqlite-shm
+storage/*.sqlite-journal
+README.md
+LICENSE
+.DS_Store

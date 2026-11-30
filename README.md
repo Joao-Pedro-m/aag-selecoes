@@ -6,13 +6,29 @@ Protótipo funcional local para validação e apresentação acadêmica de Engen
 
 ## Como Executar
 
+### Opção 1 — Com Docker (Recomendado — Zero instalação de PHP local)
+
+Basta possuir o **Docker** e o **Docker Compose** instalados (Windows, macOS ou Linux):
+
+```bash
+git clone https://github.com/Joao-Pedro-m/aag-selecoes.git
+cd aag-selecoes
+docker compose up -d --build
+```
+
+- Para parar os containers: `docker compose down`
+- Para apagar totalmente o volume do banco SQLite e recriar do zero: `docker compose down -v && docker compose up -d`
+- Caso a porta `8000` esteja ocupada na sua máquina, rode em outra porta com: `APP_PORT=8080 docker compose up -d`
+
+### Opção 2 — Com PHP Local (Sem Docker)
+
 Requisitos: PHP 8.2+ com extensão `pdo_sqlite` habilitada.
 
 ```bash
 php -S localhost:8000 -t public
 ```
 
-Acesse `http://localhost:8000` no navegador. Na primeira execução, o banco `/storage/database.sqlite` é criado e populado automaticamente com o cenário realista de demonstração.
+Na primeira execução (via Docker ou PHP local), o banco SQLite é criado e populado automaticamente com todo o cenário realista de demonstração.
 
 ---
 

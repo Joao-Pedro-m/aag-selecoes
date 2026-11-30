@@ -1,0 +1,20 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aag-selecoes-web
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      TZ: America/Sao_Paulo
+      SQLITE_DB_PATH: /var/www/html/storage/database.sqlite
+    volumes:
+      - ./public:/var/www/html/public
+      - ./src:/var/www/html/src
+      - ./views:/var/www/html/views
+      - aag_sqlite_data:/var/www/html/storage
+    restart: unless-stopped
+
+volumes:
+  aag_sqlite_data:
