@@ -1,0 +1,90 @@
+/* AAG Seleções — Identidade Visual Institucional & Layout de Impressão Oficial (RNF05) */
+
+:root {
+    --navy-950: #071529;
+    --navy-900: #0b1f3a;
+    --navy-800: #12325e;
+    --navy-700: #1b457d;
+    --surface-bg: #f1f5f9;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--surface-bg);
+    color: #0f172a;
+}
+
+.font-mono-code {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Custom subtle scrollbars for tables */
+.table-scroll::-webkit-scrollbar {
+    height: 7px;
+    width: 7px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Official Print Stylesheet — RNF05 */
+.print-only {
+    display: none;
+}
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 14mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .print-only {
+        display: block !important;
+    }
+
+    .print-document {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 4px !important;
+        padding: 16px !important;
+        margin: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #ffffff !important;
+    }
+
+    .print-document table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    .print-document th,
+    .print-document td {
+        border: 1px solid #94a3b8 !important;
+        padding: 6px 8px !important;
+    }
+}
